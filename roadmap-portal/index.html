@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eazpire Roadmap — System Skill Tree</title>
+    <meta
+      name="description"
+      content="Interactive skill-tree roadmap of the eazpire platform — what is live, in progress, and planned."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <strong>eazpire</strong>
+          <span>Roadmap</span>
+        </div>
+      </div>
+      <nav class="header-links" aria-label="Related portals">
+        <a class="ghost-link" href="https://universe.eazpire.com">Universe</a>
+        <a class="cta-pill" href="https://www.eazpire.com">Visit shop</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Public system status · v1-lite</p>
+        <h1>Not a timeline —<br />a living skill tree</h1>
+        <p class="lede">
+          See what is already live, what we are building next, and what is planned across Creator,
+          Shop, Wear, Partner, and Platform.
+        </p>
+        <div class="legend" aria-label="Status legend">
+          <span class="pill live">Live</span>
+          <span class="pill progress">In progress</span>
+          <span class="pill planned">Planned</span>
+        </div>
+      </section>
+
+      <section class="tree" id="tree" aria-label="Roadmap skill tree">
+        <!-- filled by app.js -->
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          Full interactive expand animation ships next. Content is curated for Kickstarter
+          transparency — not every internal ticket.
+        </p>
+        <p>
+          Explore the Creator journey on
+          <a href="https://universe.eazpire.com">universe.eazpire.com</a>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

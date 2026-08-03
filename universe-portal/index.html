@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eazpire Universe — Creator Overview</title>
+    <meta
+      name="description"
+      content="From idea to global products — eazpire Creator Universe overview."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <strong>eazpire</strong>
+          <span>Universe</span>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="Creator journey categories">
+        <!-- filled by JS -->
+      </nav>
+
+      <div class="carousel-wrap" id="carouselWrap" aria-label="Category carousel">
+        <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Previous category">
+          ‹
+        </button>
+        <div class="carousel" id="carousel" tabindex="0">
+          <!-- filled by JS -->
+        </div>
+        <button type="button" class="carousel-btn" id="carouselNext" aria-label="Next category">
+          ›
+        </button>
+      </div>
+
+      <button type="button" class="cta-pill" id="jumpCta">Join waitlist</button>
+    </header>
+
+    <main class="stage" id="stage" aria-live="polite">
+      <div class="stage-frame" id="stageFrame">
+        <!-- active slide rendered here -->
+      </div>
+
+      <div class="stage-chrome">
+        <div class="progress" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="step-meta">
+          <span id="stepLabel">01 / 01</span>
+          <span class="hint" id="navHint">Scroll harder to jump further · ↑↓</span>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

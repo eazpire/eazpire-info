@@ -1,0 +1,35 @@
+# eazpire-info-portals — Universe + Roadmap marketing portals (public, no auth)
+#
+# Deploy: npm run deploy:info
+# Dev:    npm run dev:info
+#
+# Hosts:
+#   universe.eazpire.com  → Universe Creator journey (IDEA-061)
+#   roadmap.eazpire.com   → Roadmap skill-tree shell (IDEA-062)
+#
+# Map (map.eazpire.com) and Matrix (matrix.eazpire.com) stay separate workers.
+
+name = "eazpire-info-portals"
+main = "src/info-worker.js"
+compatibility_date = "2025-01-15"
+compatibility_flags = [ "nodejs_compat" ]
+
+workers_dev = true
+
+[[routes]]
+pattern = "universe.eazpire.com/*"
+zone_name = "eazpire.com"
+
+[[routes]]
+pattern = "roadmap.eazpire.com/*"
+zone_name = "eazpire.com"
+
+[vars]
+UNIVERSE_PORTAL_URL = "https://universe.eazpire.com"
+ROADMAP_PORTAL_URL = "https://roadmap.eazpire.com"
+
+[assets]
+binding = "INFO_ASSETS"
+directory = "info-static"
+# Worker must route by Host before static assets
+run_worker_first = true

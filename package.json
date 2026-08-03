@@ -1,0 +1,9 @@
+{
+  "name": "eazpire-info",
+  "private": true,
+  "scripts": {
+    "info:sync-static": "node scripts/utils/sync-info-static.js",
+    "deploy:info": "npm run info:sync-static && npx wrangler deploy -c wrangler-info.toml",
+    "dev:info": "npm run info:sync-static && npx wrangler dev -c wrangler-info.toml"
+  }
+}
