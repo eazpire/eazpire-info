@@ -10,6 +10,8 @@
  *   / → small public hub linking both portals
  */
 
+import { withAdminCursorAgentInjection } from "../../utils/adminCursorAgentInject.js";
+
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -177,23 +179,30 @@ export async function handleInfoPortalRequest(request, env) {
   if (!resolved) return null;
 
   if (resolved.portal === "hub") {
-    return new Response(hubHtml(env || {}), {
-      status: 200,
-      headers: {
-        "content-type": "text/html; charset=utf-8",
-        "cache-control": "no-cache",
-      },
-    });
+    return withAdminCursorAgentInjection(
+      new Response(hubHtml(env || {}), {
+        status: 200,
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "no-cache",
+        },
+      }),
+      { portal: "info-hub" }
+    );
   }
 
   const key = assetKeyForPortal(resolved.portal, resolved.relPath);
   const asset = await serveAsset(env, key);
-  if (asset) return asset;
+  if (asset) {
+    return withAdminCursorAgentInjection(asset, { portal: resolved.portal });
+  }
 
   // SPA fallback for extensionless routes
   if (!resolved.relPath.includes(".")) {
     const index = await serveAsset(env, `${resolved.portal}/index.html`);
-    if (index) return index;
+    if (index) {
+      return withAdminCursorAgentInjection(index, { portal: resolved.portal });
+    }
   }
 
   return new Response("Not found", { status: 404 });
